@@ -1,0 +1,29 @@
+
+
+chek images for kafka 
+-----------------------
+PS D:\My-git-source\Kafka> docker images
+
+PS D:\My-git-source\Kafka> docker ps
+
+
+
+Move into Kafka container
+------------------------------
+PS D:\My-git-source\Kafka> docker exec -it kafka /bin/sh
+
+# ls
+# cd opt
+# ls
+# cd bin
+# ls
+
+
+Create Kafka topic
+kafka-topics.sh --create --zookeeper zookeeper:2181 --replication-factor 1 --partitions 1 --topic quickstart
+
+Start Producer app (CLI)
+kafka-console-producer.sh --topic quickstart --bootstrap-server localhost:9092
+
+Start consumer app (CLI)
+kafka-console-consumer.sh --topic quickstart --from-beginning --bootstrap-server localhost:9092
